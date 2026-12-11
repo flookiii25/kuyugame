@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://flookiii25.github.io/kuyugame/sitemap.xml
