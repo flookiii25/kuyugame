@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Kuyu: Block Puzzle Duel (iOS &amp; Android)</title>
+<meta name="description" content="Free offline falling-block strategy puzzle with 15 elemental stones, 160 fusions, and live 1v1 duels. Zero forced ads.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kuyu: Block Puzzle Duel — Free on iOS &amp; Android">
+<meta property="og:description" content="Zero forced ads · Offline · 15 elemental stones &amp; 160 fusions · Live 1v1 duels">
+<meta property="og:url" content="https://flookiii25.github.io/kuyugame/go/">
+<meta property="og:image" content="https://flookiii25.github.io/kuyugame/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://flookiii25.github.io/kuyugame/img/og.jpg">
+<link rel="icon" href="../img/icon-192.png">
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  var isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var noRedirect = /[?&]stay=1/.test(location.search);
+  if (!noRedirect) {
+    if (isIos) { location.replace("https://apps.apple.com/app/id6844213174"); }
+    else if (isAndroid) { location.replace("https://play.google.com/store/apps/details?id=com.kuyugames.kuyu"); }
+  }
+})();
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(ellipse at 50% 20%,#242a64 0%,#0b0e22 55%,#060813 100%);color:#f5eedc;
+  font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+.card{max-width:460px;width:100%;background:rgba(18,22,48,.92);border:1.5px solid rgba(245,203,108,.45);
+  border-radius:28px;padding:34px 28px;box-shadow:0 28px 80px rgba(0,0,0,.7)}
+.icon{width:112px;height:112px;border-radius:26px;border:3px solid rgba(245,203,108,.85);box-shadow:0 12px 34px rgba(0,0,0,.6)}
+h1{margin:16px 0 6px;font-size:32px;letter-spacing:.04em;color:#f6ce72}
+p{margin:0 0 22px;color:#b4bcd8}
+.btns{display:flex;flex-direction:column;gap:12px}
+.btn{display:block;padding:15px 20px;border-radius:14px;font-weight:800;font-size:17px;text-decoration:none}
+.btn.play{background:linear-gradient(180deg,#ffe8ac,#e7ad46);color:#161006}
+.btn.ios{background:rgba(255,255,255,.08);color:#fff;border:2px solid rgba(245,203,108,.7)}
+.qr{margin:22px auto 6px;padding:12px;background:#fff;border-radius:16px;display:inline-block}
+.qr img{display:block;width:156px;height:156px}
+.small{font-size:13px;color:#8e98ba;margin-top:10px}
+a.home{color:#f5cb6c;text-decoration:none;font-size:14px;display:inline-block;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="icon" src="../img/icon-512.png" alt="Kuyu icon">
+  <h1>KUYU</h1>
+  <p>Block Puzzle Duel · Zero Forced Ads · Offline</p>
+  <div class="btns">
+    <a class="btn play" href="https://play.google.com/store/apps/details?id=com.kuyugames.kuyu">Get it on Google Play (Android)</a>
+    <a class="btn ios" href="https://apps.apple.com/app/id6844213174">Download on the App Store (iPhone)</a>
+  </div>
+  <div class="qr">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;margin=4&amp;data=https%3A%2F%2Fflookiii25.github.io%2Fkuyugame%2Fgo%2F" alt="Scan QR to download Kuyu">
+  </div>
+  <div class="small">Scan with your phone camera — opens the right store automatically.</div>
+  <a class="home" href="../">Explore Kuyu &amp; Interactive Fusion Lab →</a>
+</div>
+</body>
+</html>
