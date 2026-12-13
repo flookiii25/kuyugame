@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Play Kuyu in your browser — 60-second block puzzle demo</title>
+<meta name="description" content="Try Kuyu instantly, no install: drop elemental stones (Ember, Frost, Weight, Magnet), trigger a fusion and clear 3 rows. Full game free on iOS & Android, zero forced ads.">
+<link rel="canonical" href="https://flookiii25.github.io/kuyugame/play/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play Kuyu in your browser — 60 seconds, no install">
+<meta property="og:description" content="Elemental block puzzle: Ember melts, Weight crushes, Magnet pulls. Clear 3 rows. Zero ads.">
+<meta property="og:url" content="https://flookiii25.github.io/kuyugame/play/">
+<meta property="og:image" content="https://flookiii25.github.io/kuyugame/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12151C">
+<link rel="icon" href="../img/icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b0e16;color:#E8E5DE;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column;align-items:center;min-height:100%;
+  background:radial-gradient(ellipse at 50% 0%,#1e2540 0%,#0b0e16 60%)}
+header{width:100%;max-width:520px;display:flex;align-items:center;gap:10px;padding:10px 14px 4px}
+header img{width:34px;height:34px;border-radius:9px;border:1.5px solid rgba(237,180,86,.8)}
+header b{font-size:17px;letter-spacing:.08em;color:#f6ce72}
+header .sp{flex:1}
+header a{color:#EDB456;font-weight:700;font-size:13px;text-decoration:none;border:1px solid rgba(237,180,86,.5);padding:6px 10px;border-radius:99px}
+#hud{width:100%;max-width:520px;display:flex;gap:8px;padding:4px 14px;align-items:stretch}
+.pill{flex:1;background:rgba(28,32,40,.85);border:1px solid #2A3038;border-radius:12px;padding:5px 8px;text-align:center}
+.pill small{display:block;color:#8B909A;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.pill span{font-weight:800;font-size:17px}
+#goal span{color:#EDB456}
+#wrap{position:relative;flex:1;display:flex;align-items:center;justify-content:center;width:100%;max-width:520px;padding:4px 10px;min-height:0}
+canvas{display:block;touch-action:none}
+#toast{position:absolute;top:14%;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:99px;font-weight:800;font-size:15px;
+  background:rgba(12,14,22,.9);border:1.5px solid #EDB456;color:#f6ce72;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+#pad{width:100%;max-width:520px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:8px 12px calc(12px + env(safe-area-inset-bottom))}
+#pad button{height:58px;border-radius:14px;border:1.5px solid #2A3038;background:linear-gradient(180deg,#232836,#171b25);color:#E8E5DE;
+  font:800 24px/1 system-ui;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#pad button:active{background:#2c3345;border-color:#EDB456}
+#pad button.hard{color:#EDB456}
+.over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,8,14,.78);backdrop-filter:blur(3px)}
+.over[hidden]{display:none}
+.card{max-width:400px;width:100%;background:rgba(18,22,40,.97);border:1.5px solid rgba(237,180,86,.55);border-radius:24px;padding:24px 20px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+.card h2{margin:0 0 6px;font-size:24px;color:#f6ce72;line-height:1.2}
+.card p{margin:0 0 14px;color:#b4bcd8}
+.card .btn{display:block;width:100%;margin-top:10px;padding:14px;border-radius:14px;font:800 16px system-ui;text-decoration:none;border:0;cursor:pointer}
+.btn.gold{background:linear-gradient(180deg,#ffe8ac,#e7ad46);color:#161006}
+.btn.line{background:rgba(255,255,255,.07);color:#fff;border:1.5px solid rgba(237,180,86,.6)!important}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px;text-align:left}
+.legend div{display:flex;gap:8px;align-items:center;font-size:13px;color:#cfd3dc}
+.legend i{flex:none;width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;color:#fff;font-weight:900}
+.kbd{font-size:12px;color:#8B909A;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <img src="../img/icon-192.png" alt="">
+  <b>KUYU</b><span class="sp"></span>
+  <a id="get" href="../go/">Get the full game</a>
+</header>
+<div id="hud">
+  <div class="pill" id="goal"><small id="lGoal">Rows</small><span id="vGoal">0/3</span></div>
+  <div class="pill"><small id="lScore">Score</small><span id="vScore">0</span></div>
+  <div class="pill"><small id="lBag">Bag</small><span id="vBag" style="font-size:15px"></span></div>
+</div>
+<div id="wrap">
+  <canvas id="cv"></canvas>
+  <div id="toast"></div>
+  <div class="over" id="intro">
+    <div class="card">
+      <h2 id="iTitle">Clear 3 rows</h2>
+      <p id="iText">Every stone has a character. Use them to fix the buried gaps.</p>
+      <div class="legend" id="legend"></div>
+      <button class="btn gold" id="start">Play — 60 seconds</button>
+      <div class="kbd" id="kbd">Keyboard: ← → move · ↑ rotate · ↓ soft drop · Space drop</div>
+    </div>
+  </div>
+  <div class="over" id="end" hidden>
+    <div class="card">
+      <h2 id="eTitle"></h2>
+      <p id="eText"></p>
+      <a class="btn gold" id="eStore" href="../go/"></a>
+      <a class="btn line" id="eStore2" href="../go/" hidden></a>
+      <button class="btn line" id="again"></button>
+    </div>
+  </div>
+</div>
+<div id="pad">
+  <button id="bL" aria-label="Left">←</button>
+  <button id="bR" aria-label="Right">→</button>
+  <button id="bD" aria-label="Soft drop">↓</button>
+  <button id="bRot" aria-label="Rotate">⟳</button>
+  <button id="bH" class="hard" aria-label="Drop">⤓</button>
+</div>
+<script>
+(function(){
+"use strict";
+// ---- Dil ----------------------------------------------------------------
+var qs = new URLSearchParams(location.search);
+var TR = (qs.get("lang") || navigator.language || "").toLowerCase().indexOf("tr") === 0;
+var PLAY = "https://play.google.com/store/apps/details?id=com.kuyugames.kuyu";
+var IOS = "https://apps.apple.com/app/id6844213174";
+var ua = navigator.userAgent || "";
+var isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+var isAndroid = /Android/i.test(ua);
+var L = TR ? {
+  title:"Kuyu'yu tarayıcıda oyna — 60 saniyelik demo", get:"Tam oyunu indir", rows:"Satır", score:"Puan", bag:"Torba",
+  iTitle:"3 satır temizle", iText:"Her taşın bir karakteri var. Gömülü boşlukları onlarla düzelt.",
+  start:"Oyna — 60 saniye", kbd:"Klavye: ← → hareket · ↑ döndür · ↓ hızlı · Boşluk bırak",
+  names:{Stone:"Taş",Ember:"Kor",Frost:"Buz",Weight:"Ağırlık",Magnet:"Mıknatıs"},
+  desc:{Ember:"altındaki bloğu eritir",Frost:"satırda 2 sayılır",Weight:"boşlukları ezer",Magnet:"blokları çeker"},
+  stone:"Taş: sağlam temel",
+  melt:"Kor bloğu eritti!", crush:"Ağırlık sütunu ezdi!", pull:"Mıknatıs çekti!", frost:"Buz ×2 puan",
+  fusion:"KAYNAŞMA: ", row:"Satır!", rows2:"İkili satır!", rows3:"Üçlü satır!",
+  win:"Harika, kuyuyu çözdün!", lose:"Kuyu doldu! Bir kez daha?",
+  endText:"Tam sürümde 110 kanıtlı bölüm, 15 özel taş, 160 kaynaşma ve canlı 1v1 düello var. Ücretsiz, zorunlu reklam yok, internetsiz oynanır.",
+  again:"Tekrar oyna", play:"Google Play'den ücretsiz indir", ios:"App Store'dan ücretsiz indir", store:"Ücretsiz indir (iOS & Android)",
+  F:{steam:"Buhar Bulutu",meteor:"Meteor",iron:"Erimiş Demir",pole:"Buz Kutbu",shard:"Buz Kırığı Seli"}
+} : {
+  title:"Play Kuyu in your browser — 60-second demo", get:"Get the full game", rows:"Rows", score:"Score", bag:"Bag",
+  iTitle:"Clear 3 rows", iText:"Every stone has a character. Use them to fix the buried gaps.",
+  start:"Play — 60 seconds", kbd:"Keyboard: ← → move · ↑ rotate · ↓ soft drop · Space drop",
+  names:{Stone:"Stone",Ember:"Ember",Frost:"Frost",Weight:"Weight",Magnet:"Magnet"},
+  desc:{Ember:"melts the block below",Frost:"counts double in a row",Weight:"crushes gaps",Magnet:"pulls blocks in"},
+  stone:"Stone: the solid base",
+  melt:"Ember melted a block!", crush:"Weight crushed the column!", pull:"Magnet pulled!", frost:"Frost ×2 points",
+  fusion:"FUSION: ", row:"Row!", rows2:"Double row!", rows3:"Triple row!",
+  win:"Brilliant — you solved the well!", lose:"The well filled up — one more try?",
+  endText:"The full game has 110 proven levels, 15 special stones, 160 fusions and live 1v1 duels. Free, zero forced ads, plays offline.",
+  again:"Play again", play:"Get it free on Google Play", ios:"Get it free on the App Store", store:"Get it free (iOS & Android)",
+  F:{steam:"Steam Cloud",meteor:"Meteor",iron:"Molten Iron",pole:"Ice Pole",shard:"Ice Shard Flood"}
+};
+document.documentElement.lang = TR ? "tr" : "en";
+document.title = L.title;
+function $(id){ return document.getElementById(id); }
+$("get").textContent = L.get; $("lGoal").textContent = L.rows; $("lScore").textContent = L.score; $("lBag").textContent = L.bag;
+$("iTitle").textContent = L.iTitle; $("iText").textContent = L.iText; $("start").textContent = L.start; $("kbd").textContent = L.kbd;
+$("again").textContent = L.again;
+if (isAndroid) { $("eStore").href = PLAY; $("eStore").textContent = L.play; $("get").href = PLAY; }
+else if (isIos) { $("eStore").href = IOS; $("eStore").textContent = L.ios; $("get").href = IOS; }
+else { $("eStore").href = PLAY; $("eStore").textContent = L.play; $("eStore2").hidden = false; $("eStore2").href = IOS; $("eStore2").textContent = L.ios; }
+
+// ---- Taşlar (oyunun kendi paleti ve biçimleri; Tasarım Planı 4.2) ------------------
+var KIND = {
+  Stone:  { c:"#8E939D", sym:"",  fall:1,    shapes:["O","T","L","I4"] },
+  Ember:  { c:"#D4432A", sym:"◈", fall:1.35, shapes:["I3","L3"] },
+  Frost:  { c:"#57B4D4", sym:"❄", fall:0.7,  shapes:["O","S"] },
+  Weight: { c:"#63468F", sym:"▼", fall:3.2,  shapes:["I4v","O"], noRot:true },
+  Magnet: { c:"#EDB456", sym:"⊕", fall:1,    shapes:["T","S"] }
+};
+var SHAPES = {
+  O:[[0,0],[1,0],[0,1],[1,1]], T:[[0,0],[1,0],[2,0],[1,1]], L:[[0,0],[1,0],[2,0],[0,1]],
+  I4:[[0,0],[1,0],[2,0],[3,0]], I4v:[[0,0],[0,1],[0,2],[0,3]], I3:[[0,0],[1,0],[2,0]],
+  L3:[[0,0],[1,0],[0,1]], S:[[0,0],[1,0],[1,1],[2,1]]
+};
+var W = 8, H = 14, GOAL = 3;
+// Tasarlanmış açılış: gömülü iki boşluk (Kor ve Ağırlık için) + kaynaşma için bir Buz bloğu.
+var OPEN = [
+  "SSS.SSSS",
+  "SSSSS.SS",
+  "SSFS....",
+  "S......."
+];
+// Tasarlanmış torba: ilk 60 saniye her taşı ve bir kaynaşmayı gösterir; sonra karışık torba.
+var SCRIPT = [["Ember","I3"],["Stone","I4"],["Weight","I4v"],["Frost","O"],["Magnet","T"],["Stone","L"],["Ember","L3"],["Stone","O"]];
+var POOL = ["Stone","Stone","Stone","Ember","Frost","Weight","Magnet","Stone"];
+
+var board, piece, bag, score, rows, over, started, fallAcc, lockAcc, lockResets, idSeq, effects, seedState, startTime;
+function rnd(){ seedState = (seedState * 1103515245 + 12345) & 0x7fffffff; return seedState / 0x7fffffff; }
+function cell(x,y){ return (x<0||x>=W||y<0) ? {k:"Wall"} : (y>=H ? null : board[y][x]); }
+
+function reset(){
+  board = []; for (var y=0;y<H;y++){ board.push(new Array(W).fill(null)); }
+  idSeq = 1; seedState = 20261213; effects = [];
+  for (var r=0;r<OPEN.length;r++) for (var x=0;x<W;x++){
+    var ch = OPEN[r][x]; if (ch === ".") continue;
+    board[r][x] = { k: ch === "F" ? "Frost" : "Stone", id: ch === "F" ? idSeq++ : 0 };
+  }
+  bag = SCRIPT.slice(); score = 0; rows = 0; over = false; fallAcc = 0; piece = null;
+  spawn(); updateHud();
+}
+function nextSpec(){
+  if (bag.length < 5) { var k = POOL[Math.floor(rnd()*POOL.length)]; var sh = KIND[k].shapes; bag.push([k, sh[Math.floor(rnd()*sh.length)]]); }
+  return bag.shift();
+}
+function spawn(){
+  while (bag.length < 5) { var k = POOL[Math.floor(rnd()*POOL.length)]; var sh = KIND[k].shapes; bag.push([k, sh[Math.floor(rnd()*sh.length)]]); }
+  var spec = nextSpec();
+  var cells = SHAPES[spec[1]].map(function(p){ return [p[0],p[1]]; });
+  var w = Math.max.apply(null, cells.map(function(p){return p[0];})) + 1;
+  var h = Math.max.apply(null, cells.map(function(p){return p[1];})) + 1;
+  piece = { k: spec[0], cells: cells, x: Math.floor((W - w)/2), y: H - h, id: idSeq++ };
+  lockAcc = 0; lockResets = 0;
+  if (!fits(piece.cells, piece.x, piece.y)) { finish(false); }
+  updateHud();
+}
+function fits(cells, px, py){
+  for (var i=0;i<cells.length;i++){ var x = px + cells[i][0], y = py + cells[i][1];
+    if (x<0||x>=W||y<0) return false; if (y<H && board[y][x]) return false; }
+  return true;
+}
+function move(dx){ if (!piece||over) return; if (fits(piece.cells, piece.x+dx, piece.y)) { piece.x += dx; touchLock(); } }
+function rotate(){
+  if (!piece||over||KIND[piece.k].noRot) return;
+  // Merkez tabanlı döndürme + 3 kaydırma denemesi: (0,0) → (±1,0) → (0,+1)  (Tasarım Planı 4.6)
+  var maxX = Math.max.apply(null, piece.cells.map(function(p){return p[0];}));
+  var r = piece.cells.map(function(p){ return [p[1], maxX - p[0]]; });
+  var tries = [[0,0],[-1,0],[1,0],[0,1]];
+  for (var i=0;i<tries.length;i++) if (fits(r, piece.x+tries[i][0], piece.y+tries[i][1])) { piece.cells = r; piece.x += tries[i][0]; piece.y += tries[i][1]; touchLock(); return; }
+}
+function touchLock(){ if (!fits(piece.cells, piece.x, piece.y-1) && lockResets < 15) { lockAcc = 0; lockResets++; } }
+function soft(){ if (!piece||over) return; if (fits(piece.cells, piece.x, piece.y-1)) { piece.y--; score += 1; updateHud(); } }
+function hard(){ if (!piece||over) return; var n=0; while (fits(piece.cells, piece.x, piece.y-1)) { piece.y--; n++; } score += n*2; land(); }
+function landingY(){ var y = piece.y; while (fits(piece.cells, piece.x, y-1)) y--; return y; }
+
+// ---- İniş: kaynaşma ya da taşın vuruşu, sonra satırlar -------------------
+function land(){
+  var p = piece; piece = null;
+  var abs = p.cells.map(function(c){ return [p.x+c[0], p.y+c[1]]; });
+  // Kaynaşma (oyundaki kural): özel taş, özel bir bloğun ÜSTÜNE inerse kendi vuruşu yerine kaynaşma çalışır.
+  var fusion = null, at = null;
+  if (p.k !== "Stone") for (var i=0;i<abs.length && !fusion;i++){
+    var bx = abs[i][0], by = abs[i][1]-1; if (by < 0) continue;
+    if (abs.some(function(a){ return a[0]===bx && a[1]===by; })) continue;
+    var b = board[by][bx]; if (b && b.k !== "Stone") { fusion = fusionOf(b.k, p.k); if (fusion) at = [bx,by]; }
+  }
+  abs.forEach(function(a){ if (a[1] < H) board[a[1]][a[0]] = { k:p.k, id:p.id }; });
+  if (fusion) { runFusion(fusion, at, abs); toast(L.fusion + L.F[fusion]); flash(at[0], at[1], KIND[p.k].c, 2.2); }
+  else if (p.k === "Ember") ember(abs);
+  else if (p.k === "Weight") weight(abs);
+  else if (p.k === "Magnet") magnet(abs);
+  else if (p.k === "Frost") { /* Buz: satır temizlenirken iki kare sayılır */ }
+  clearRows();
+  if (!over) spawn();
+}
+function fusionOf(a, b){
+  var k = [a,b].sort().join("+");
+  return { "Ember+Frost":"steam", "Ember+Weight":"meteor", "Ember+Magnet":"iron", "Frost+Magnet":"pole", "Frost+Weight":"shard" }[k] || null;
+}
+function blast(cx, cy, r){ for (var y=cy-r;y<=cy+r;y++) for (var x=cx-r;x<=cx+r;x++) if (x>=0&&x<W&&y>=0&&y<H&&board[y][x]) { board[y][x]=null; spark(x,y); } }
+function runFusion(f, at, abs){
+  if (f === "steam") { blast(at[0], at[1], 1); }                   // 3×3 patlama
+  else if (f === "meteor") { crushColumns(abs); blast(at[0], Math.max(0, at[1]-1), 1); }  // sütunu ezer + 3×3
+  else if (f === "iron") { blast(at[0], at[1], 1); fillGaps(2); }   // 3×3 + 2 tek boşluğu örer
+  else if (f === "shard") { crushColumns(abs); fillGaps(2, "Frost"); }  // sütunu ezer + 2 boşluğu buzla örer
+  else if (f === "pole") { magnet(abs); for (var x=0;x<W;x++) if (board[at[1]][x] && board[at[1]][x].k==="Stone") { board[at[1]][x].k = "Frost"; spark(x, at[1]); } } // çeker + satırı dondurur
+  gravityAll();
+}
+function fillGaps(n, kind){
+  for (var y=0;y<H && n>0;y++) for (var x=0;x<W && n>0;x++)
+    if (!board[y][x] && y+1<H && board[y+1][x]) { board[y][x] = { k:kind || "Stone", id:0 }; spark(x,y); n--; }
+}
+function ember(abs){
+  // Altına değdiği tek bloğu eritir (Buz ve Ağırlık hariç).
+  var low = abs.slice().sort(function(a,b){ return a[1]-b[1]; });
+  for (var i=0;i<low.length;i++){ var x = low[i][0], y = low[i][1]-1;
+    if (y < 0 || abs.some(function(a){return a[0]===x&&a[1]===y;})) continue;
+    var b = board[y][x]; if (b && b.k !== "Frost" && b.k !== "Weight") { board[y][x] = null; spark(x,y); toast(L.melt); score += 30; return; }
+  }
+}
+function crushColumns(abs){
+  var cols = {}; abs.forEach(function(a){ cols[a[0]] = Math.max(cols[a[0]]||0, a[1]); });
+  var crushed = false;
+  Object.keys(cols).forEach(function(cx){ var x = +cx, top = cols[cx], stack = [];
+    for (var y=0;y<=top;y++) if (board[y][x]) stack.push(board[y][x]);
+    if (stack.length <= top) crushed = true;
+    for (var y2=0;y2<=top;y2++) board[y2][x] = stack[y2] || null;
+  });
+  return crushed;
+}
+function weight(abs){ if (crushColumns(abs)) { toast(L.crush); score += 40; abs.forEach(function(a){ spark(a[0], 0); }); } }
+function magnet(abs){
+  var pulled = 0;
+  abs.forEach(function(a){ [-1,1].forEach(function(d){
+    var x2 = a[0] + 2*d, x1 = a[0] + d, y = a[1];
+    if (x2<0||x2>=W||x1<0||x1>=W) return;
+    var b = board[y][x2];
+    if (b && !board[y][x1] && b.k !== "Frost" && b.k !== "Weight" && b.k !== "Magnet") { board[y][x1] = b; board[y][x2] = null; pulled++; spark(x1,y); }
+  }); });
+  if (pulled) { toast(L.pull); score += 20*pulled; gravityAll(); }
+}
+function gravityAll(){ /* gevşek blokları aşağı oturt (sütun bazında, kural sade) */
+  for (var x=0;x<W;x++){ for (var y=1;y<H;y++){ if (board[y][x] && !board[y-1][x]) {
+    var supported = (x>0 && board[y][x-1] && board[y][x-1].id && board[y][x-1].id===board[y][x].id) || (x<W-1 && board[y][x+1] && board[y][x+1].id && board[y][x+1].id===board[y][x].id);
+    if (supported) continue;
+    var yy = y; while (yy>0 && !board[yy-1][x]) { board[yy-1][x] = board[yy][x]; board[yy][x] = null; yy--; }
+  } } }
+}
+function clearRows(){
+  var cleared = 0, frostBonus = 0;
+  for (var y=0;y<H;y++){
+    if (board[y].every(function(c){ return c; })) {
+      board[y].forEach(function(c,x){ if (c.k === "Frost") frostBonus++; spark(x,y); });
+      board.splice(y,1); board.push(new Array(W).fill(null)); cleared++; y--;
+    }
+  }
+  if (cleared) {
+    rows += cleared;
+    score += [0,100,250,450,700][Math.min(cleared,4)] + frostBonus*25;
+    toast(frostBonus ? (cleared>1 ? (cleared>2?L.rows3:L.rows2) : L.row) + " · " + L.frost : (cleared>2?L.rows3:cleared>1?L.rows2:L.row));
+    shake = 8 + cleared*4;
+    if (rows >= GOAL) finish(true);
+  }
+  updateHud();
+}
+function finish(won){
+  over = true; piece = null;
+  $("eTitle").textContent = won ? L.win : L.lose;
+  var secs = Math.round((performance.now() - startTime)/1000);
+  $("eText").textContent = (TR ? "Puan " : "Score ") + score + " · " + rows + "/" + GOAL + " · " + secs + (TR ? " sn. " : "s. ") + L.endText;
+  setTimeout(function(){ $("end").hidden = false; }, won ? 900 : 500);
+  try { if (window.gtag) gtag("event", won ? "demo_win" : "demo_lose"); } catch(e) {}
+}
+function updateHud(){
+  $("vGoal").textContent = Math.min(rows,GOAL) + "/" + GOAL; $("vScore").textContent = score;
+  $("vBag").innerHTML = bag.slice(0,4).map(function(s){ return '<span style="color:'+KIND[s[0]].c+'">'+(KIND[s[0]].sym||"■")+'</span>'; }).join(" ");
+}
+
+// ---- Efekt ve çizim -------------------------------------------------------
+var cv = $("cv"), ctx = cv.getContext("2d"), cs = 30, ox = 0, oy = 0, shake = 0, dpr = 1;
+var toastTimer;
+function toast(t){ var e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ e.classList.remove("on"); }, 1100); }
+function spark(x,y){ for (var i=0;i<5;i++) effects.push({ x:x+.5, y:y+.5, vx:(Math.random()-.5)*6, vy:Math.random()*5+1, life:1 }); }
+function flash(x,y,c,r){ effects.push({ ring:true, x:x+.5, y:y+.5, r:0.2, max:r, c:c, life:1 }); }
+function resize(){
+  var wrap = $("wrap"), aw = wrap.clientWidth - 20, ah = wrap.clientHeight - 8;
+  cs = Math.floor(Math.min(aw / W, ah / H)); if (cs < 14) cs = 14;
+  dpr = window.devicePixelRatio || 1;
+  cv.width = W*cs*dpr; cv.height = H*cs*dpr; cv.style.width = W*cs + "px"; cv.style.height = H*cs + "px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function shade(hex, f){ var n = parseInt(hex.slice(1),16), r=n>>16, g=(n>>8)&255, b=n&255;
+  function m(v){ return Math.round(f>0 ? v+(255-v)*f : v*(1+f)); } return "rgb("+m(r)+","+m(g)+","+m(b)+")"; }
+function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function drawCell(x, y, k, id, alpha, sameAt){
+  var K = KIND[k], px = x*cs, py = (H-1-y)*cs, pad = cs*0.03, s = cs - pad*2;
+  ctx.globalAlpha = alpha;
+  rr(px+pad, py+pad, s, s, cs*0.08); ctx.fillStyle = K.c; ctx.fill();
+  ctx.fillStyle = shade(K.c, .14); ctx.fillRect(px+pad+cs*.06, py+pad+cs*.04, s-cs*.12, s*.12);   // üst ışık
+  ctx.fillStyle = shade(K.c, -.18); ctx.fillRect(px+pad+cs*.06, py+pad+s*.86, s-cs*.12, s*.1);     // alt gölge
+  if (K.sym) { ctx.fillStyle = shade(K.c, .35); ctx.font = "900 " + Math.round(cs*.42) + "px system-ui"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(K.sym, px+cs/2, py+cs/2+1); }
+  // Dış hat yalnız parçanın dış çeperinde (Tasarım Planı 9.3)
+  if (id) { ctx.strokeStyle = shade(K.c, -.25); ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (!sameAt(x,y+1,id)) { ctx.moveTo(px+1,py+1); ctx.lineTo(px+cs-1,py+1); }
+    if (!sameAt(x,y-1,id)) { ctx.moveTo(px+1,py+cs-1); ctx.lineTo(px+cs-1,py+cs-1); }
+    if (!sameAt(x-1,y,id)) { ctx.moveTo(px+1,py+1); ctx.lineTo(px+1,py+cs-1); }
+    if (!sameAt(x+1,y,id)) { ctx.moveTo(px+cs-1,py+1); ctx.lineTo(px+cs-1,py+cs-1); }
+    ctx.stroke(); }
+  ctx.globalAlpha = 1;
+}
+function boardSame(x,y,id){ return x>=0&&x<W&&y>=0&&y<H&&board[y][x]&&board[y][x].id===id; }
+function draw(){
+  ctx.save();
+  if (shake > 0) { ctx.translate((Math.random()-.5)*shake*.6, (Math.random()-.5)*shake*.6); shake *= 0.85; if (shake < .3) shake = 0; }
+  ctx.fillStyle = "#12151C"; ctx.fillRect(0,0,W*cs,H*cs);
+  ctx.strokeStyle = "#1C2028"; ctx.lineWidth = 1;
+  for (var x=1;x<W;x++){ ctx.beginPath(); ctx.moveTo(x*cs+.5,0); ctx.lineTo(x*cs+.5,H*cs); ctx.stroke(); }
+  for (var y=1;y<H;y++){ ctx.beginPath(); ctx.moveTo(0,y*cs+.5); ctx.lineTo(W*cs,y*cs+.5); ctx.stroke(); }
+  for (y=0;y<H;y++) for (x=0;x<W;x++){ var c = board[y][x]; if (c) drawCell(x,y,c.k,c.id,1,boardSame); }
+  if (piece) {
+    // Hedef çizgisi: iniş gölgesi değil, sütun altında ince çizgi (Tasarım Planı 14)
+    var ly = landingY(), seen = {};
+    ctx.fillStyle = "rgba(237,180,86,.75)";
+    piece.cells.forEach(function(c){ var x0 = piece.x + c[0], y0 = ly + c[1];
+      var bottom = !piece.cells.some(function(d){ return d[0]===c[0] && d[1]===c[1]-1; });
+      if (bottom && !seen[x0]) { seen[x0] = 1; ctx.fillRect(x0*cs+cs*.18, (H-y0)*cs-2, cs*.64, 2.5); } });
+    var p = piece;
+    var same = function(x,y,id){ return p.cells.some(function(c){ return p.x+c[0]===x && p.y+c[1]===y; }); };
+    p.cells.forEach(function(c){ var yy = p.y+c[1]; if (yy < H) drawCell(p.x+c[0], yy, p.k, p.id, 1, same); });
+  }
+  for (var i=effects.length-1;i>=0;i--){ var e = effects[i];
+    if (e.ring) { e.r += (e.max - e.r)*.18; e.life -= .04; ctx.strokeStyle = e.c; ctx.globalAlpha = Math.max(0,e.life); ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(e.x*cs, (H-e.y)*cs, e.r*cs, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
+    else { e.x += e.vx*.016; e.y += e.vy*.016; e.vy -= .25; e.life -= .03;
+      ctx.fillStyle = "rgba(246,206,114," + Math.max(0,e.life) + ")"; ctx.fillRect(e.x*cs-2, (H-e.y)*cs-2, 4, 4); }
+    if (e.life <= 0) effects.splice(i,1); }
+  ctx.restore();
+}
+
+// ---- Döngü ve girdi (170 ms ilk tekrar, 50 ms sonraki; 500 ms kilit) ------------
+var last = 0, held = {}, BASE_MS = 720;
+function loop(t){
+  var dt = Math.min(50, t - (last || t)); last = t;
+  if (started && !over && piece) {
+    Object.keys(held).forEach(function(k){ var h = held[k]; h.t += dt;
+      while (h.t >= h.next) { h.next += 50; act(k); } });
+    var down = fits(piece.cells, piece.x, piece.y-1);
+    if (down) { fallAcc += dt * KIND[piece.k].fall; lockAcc = 0;
+      if (fallAcc >= BASE_MS) { fallAcc = 0; piece.y--; } }
+    else { lockAcc += dt; if (lockAcc >= 500) { fallAcc = 0; land(); } }
+  }
+  draw(); requestAnimationFrame(loop);
+}
+function act(k){ if (k==="L") move(-1); else if (k==="R") move(1); else if (k==="D") soft(); }
+function press(k){
+  if (!started || over) return;
+  if (k==="L"||k==="R"||k==="D") { act(k); held[k] = { t:0, next:170 }; }
+  else if (k==="ROT") rotate(); else if (k==="H") hard();
+}
+function release(k){ delete held[k]; }
+[["bL","L"],["bR","R"],["bD","D"],["bRot","ROT"],["bH","H"]].forEach(function(b){
+  var el = $(b[0]);
+  el.addEventListener("pointerdown", function(e){ e.preventDefault(); press(b[1]); });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ el.addEventListener(ev, function(){ release(b[1]); }); });
+});
+var KEYS = { ArrowLeft:"L", ArrowRight:"R", ArrowDown:"D", ArrowUp:"ROT", " ":"H", x:"ROT", z:"ROT" };
+addEventListener("keydown", function(e){ var k = KEYS[e.key]; if (!k) return; e.preventDefault(); if (e.repeat) return; press(k); });
+addEventListener("keyup", function(e){ var k = KEYS[e.key]; if (k) release(k); });
+addEventListener("resize", resize);
+
+// Tanıtım kartı: taşların karakteri
+$("legend").innerHTML = ["Ember","Frost","Weight","Magnet"].map(function(k){
+  return '<div><i style="background:'+KIND[k].c+'">'+KIND[k].sym+'</i><span><b>'+L.names[k]+'</b> — '+L.desc[k]+'</span></div>'; }).join("");
+$("start").addEventListener("click", function(){ $("intro").hidden = true; started = true; startTime = performance.now(); });
+$("again").addEventListener("click", function(){ $("end").hidden = true; reset(); started = true; startTime = performance.now(); });
+reset(); resize(); requestAnimationFrame(loop);
+if (qs.get("start") === "1") { $("intro").hidden = true; started = true; startTime = performance.now(); }
+})();
+</script>
+</body>
+</html>

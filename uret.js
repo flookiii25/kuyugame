@@ -266,6 +266,7 @@ footer{color:var(--mute);font-size:14px;padding:36px 0;border-top:1px solid rgba
     <div class="btns">
       <a class="btn" href="${PLAY}" rel="noopener">${esc(t.play)}</a>
       <a class="btn alt" href="${IOS}" rel="noopener">${esc(t.ios)}</a>
+      <a class="btn alt" href="${BASE}play/${isTr ? "?lang=tr" : ""}">${isTr ? "▶ Tarayıcıda 60 sn dene" : "▶ Try it in your browser (60s)"}</a>
     </div>
   </div>
   <div class="phoneFrame">
@@ -303,7 +304,7 @@ ${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></
     <div class="btns">
       <a class="btn" href="${PLAY}" rel="noopener">${esc(t.play)}</a>
       <a class="btn alt" href="${IOS}" rel="noopener">${esc(t.ios)}</a>
-      <a class="btn alt" href="${GO}">${isTr ? "Akıllı İndirme Linki (/go)" : "Smart Store Link (/go)"}</a>
+      <a class="btn alt" href="${BASE}play/${isTr ? "?lang=tr" : ""}">${isTr ? "▶ Tarayıcıda 60 sn dene" : "▶ Try it in your browser (60s)"}</a>
     </div>
   </div>
 </section>
@@ -347,69 +348,165 @@ ${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></
 </html>`;
 }
 
-// Akıllı çapraz platform mağaza yönlendiricisi: /go/index.html
+// Akıllı çapraz platform mağaza yönlendiricisi + davet köprüsü: /go/index.html
+// 1.4.7: oyun içi davetler https://.../go/?room=KOD, ?duel=KUYU-..., ?cup=weekly gönderir (kuyu://
+// sohbet uygulamalarında tıklanmıyordu). Parametre yoksa eskisi gibi mobilde doğru mağazaya gider.
 const goHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download Kuyu: Block Puzzle Duel (iOS &amp; Android)</title>
+<title>Kuyu: Block Puzzle Duel — Free on iOS &amp; Android</title>
 <meta name="description" content="Free offline falling-block strategy puzzle with 15 elemental stones, 160 fusions, and live 1v1 duels. Zero forced ads.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${BASE}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kuyu: Block Puzzle Duel — Free on iOS &amp; Android">
-<meta property="og:description" content="Zero forced ads · Offline · 15 elemental stones &amp; 160 fusions · Live 1v1 duels">
+<meta property="og:site_name" content="Kuyu">
+<meta property="og:title" content="⚔️ Kuyu: Block Puzzle Duel — play me">
+<meta property="og:description" content="Same stones, same well — can you beat me? Free on iOS &amp; Android, zero forced ads, works offline.">
 <meta property="og:url" content="${GO}">
 <meta property="og:image" content="${BASE}img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${BASE}img/og.jpg">
 <link rel="icon" href="../img/icon-192.png">
-<script>
-(function(){
-  var ua = navigator.userAgent || "";
-  var isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  var isAndroid = /Android/i.test(ua);
-  var noRedirect = /[?&]stay=1/.test(location.search);
-  if (!noRedirect) {
-    if (isIos) { location.replace("${IOS}"); }
-    else if (isAndroid) { location.replace("${PLAY}"); }
-  }
-})();
-</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
   background:radial-gradient(ellipse at 50% 20%,#242a64 0%,#0b0e22 55%,#060813 100%);color:#f5eedc;
   font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
 .card{max-width:460px;width:100%;background:rgba(18,22,48,.92);border:1.5px solid rgba(245,203,108,.45);
-  border-radius:28px;padding:34px 28px;box-shadow:0 28px 80px rgba(0,0,0,.7)}
-.icon{width:112px;height:112px;border-radius:26px;border:3px solid rgba(245,203,108,.85);box-shadow:0 12px 34px rgba(0,0,0,.6)}
-h1{margin:16px 0 6px;font-size:32px;letter-spacing:.04em;color:#f6ce72}
-p{margin:0 0 22px;color:#b4bcd8}
+  border-radius:28px;padding:30px 26px;box-shadow:0 28px 80px rgba(0,0,0,.7)}
+.icon{width:104px;height:104px;border-radius:24px;border:3px solid rgba(245,203,108,.85);box-shadow:0 12px 34px rgba(0,0,0,.6)}
+h1{margin:14px 0 6px;font-size:28px;letter-spacing:.03em;color:#f6ce72;line-height:1.2}
+p{margin:0 0 18px;color:#b4bcd8}
 .btns{display:flex;flex-direction:column;gap:12px}
-.btn{display:block;padding:15px 20px;border-radius:14px;font-weight:800;font-size:17px;text-decoration:none}
-.btn.play{background:linear-gradient(180deg,#ffe8ac,#e7ad46);color:#161006}
-.btn.ios{background:rgba(255,255,255,.08);color:#fff;border:2px solid rgba(245,203,108,.7)}
-.qr{margin:22px auto 6px;padding:12px;background:#fff;border-radius:16px;display:inline-block}
+.btn{display:block;padding:15px 20px;border-radius:14px;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;width:100%}
+.btn.gold{background:linear-gradient(180deg,#ffe8ac,#e7ad46);color:#161006}
+.btn.line{background:rgba(255,255,255,.08);color:#fff;border:2px solid rgba(245,203,108,.7)}
+.code{margin:4px 0 18px;padding:14px 12px;border-radius:16px;background:rgba(5,8,20,.75);border:1.5px dashed rgba(120,200,255,.55)}
+.code b{display:block;font:800 22px/1.25 ui-monospace,Menlo,Consolas,monospace;color:#bfe9ff;letter-spacing:.06em;word-break:break-all}
+.code small{display:block;color:#8e98ba;font-size:13px;margin-top:6px}
+.qr{margin:20px auto 6px;padding:12px;background:#fff;border-radius:16px;display:inline-block}
 .qr img{display:block;width:156px;height:156px}
 .small{font-size:13px;color:#8e98ba;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 18px}
+.chips span{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:99px;background:rgba(245,203,108,.12);color:#f5cb6c;border:1px solid rgba(245,203,108,.35)}
 a.home{color:#f5cb6c;text-decoration:none;font-size:14px;display:inline-block;margin-top:14px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="card">
   <img class="icon" src="../img/icon-512.png" alt="Kuyu icon">
-  <h1>KUYU</h1>
-  <p>Block Puzzle Duel · Zero Forced Ads · Offline</p>
+  <h1 id="h">KUYU</h1>
+  <p id="sub">Block Puzzle Duel · Zero Forced Ads · Offline</p>
+  <div class="chips" id="chips"><span>0 ads</span><span>Offline</span><span>110 levels</span><span>1v1 duels</span></div>
+  <div class="code" id="codeBox" hidden><b id="code"></b><small id="codeHint"></small></div>
   <div class="btns">
-    <a class="btn play" href="${PLAY}">Get it on Google Play (Android)</a>
-    <a class="btn ios" href="${IOS}">Download on the App Store (iPhone)</a>
+    <a class="btn gold" id="open" href="#" hidden>Open in Kuyu</a>
+    <a class="btn gold" id="play" href="${PLAY}">Get it on Google Play (Android)</a>
+    <a class="btn line" id="ios" href="${IOS}">Download on the App Store (iPhone)</a>
   </div>
-  <div class="qr">
-    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;margin=4&amp;data=${encodeURIComponent(GO)}" alt="Scan QR to download Kuyu">
-  </div>
-  <div class="small">Scan with your phone camera — opens the right store automatically.</div>
-  <a class="home" href="../">Explore Kuyu &amp; Interactive Fusion Lab →</a>
+  <div class="qr" id="qrBox"><img id="qr" alt="QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;margin=4&amp;data=${encodeURIComponent(GO)}"></div>
+  <div class="small" id="qrHint">Scan with your phone camera — opens the right store automatically.</div>
+  <a class="home" id="home" href="../">Explore Kuyu &amp; Interactive Fusion Lab →</a>
 </div>
+<script>
+(function(){
+  var PLAY = "${PLAY}", IOS = "${IOS}", PKG = "com.kuyugames.kuyu";
+  var ua = navigator.userAgent || "";
+  var isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var q = new URLSearchParams(location.search);
+  var kind = q.get("room") ? "room" : q.get("duel") ? "duel" : q.get("cup") ? "cup" : "";
+  var value = kind ? (q.get(kind) || "").trim().slice(0, 600) : "";
+  var tr = /^tr/i.test(navigator.language || "");
+  function $(id){ return document.getElementById(id); }
+
+  if (!kind) {
+    if (q.get("stay") !== "1") {
+      if (isIos) location.replace(IOS);
+      else if (isAndroid) location.replace(PLAY);
+    }
+    if (tr) {
+      $("play").textContent = "Google Play'den ücretsiz indir (Android)";
+      $("ios").textContent = "App Store'dan ücretsiz indir (iPhone)";
+      $("qrHint").textContent = "Telefon kamerasıyla tara — doğru mağaza kendiliğinden açılır.";
+      $("sub").textContent = "Blok Bulmaca Düello · Zorunlu reklam yok · İnternetsiz";
+      $("chips").innerHTML = "<span>0 reklam</span><span>İnternetsiz</span><span>110 bölüm</span><span>1v1 düello</span>";
+      $("home").textContent = "Kuyu'yu keşfet →"; $("home").href = "../tr/";
+    }
+    return;
+  }
+
+  var T = tr ? {
+    room: "Canlı düelloya davetlisin", duel: "Düelloya meydan okundu", cup: "Haftalık Kupa açıldı",
+    subRoom: "Arkadaşın odada seni bekliyor. Aynı taşlar, canlı 1v1.",
+    subDuel: "Aynı taşlarla aynı kuyu: arkadaşının puanını geçebilir misin?",
+    subCup: "Herkese aynı kuyu. Bronzdan Efsane ligine tırman.",
+    open: "Kuyu'da aç", play: "Kuyu'yu ücretsiz indir (Google Play)", ios: "Kuyu'yu ücretsiz indir (App Store)",
+    hintRoom: "Oda kodu · Kuyu'da Arena → Düello ekranında gir",
+    hintDuel: "Düello kodu panoya kopyalanır; oyunu açınca davet kendiliğinden sorulur.",
+    copied: "Kopyalandı ✓", qr: "Telefonunla tara, daveti orada aç.",
+    chips: "<span>0 reklam</span><span>İnternetsiz</span><span>Ücretsiz</span>", home: "Kuyu nedir? →", homeHref: "../tr/"
+  } : {
+    room: "You're invited to a live duel", duel: "You've been challenged", cup: "The Weekly Cup is open",
+    subRoom: "Your friend is waiting in the room. Same stones, live 1v1.",
+    subDuel: "Same well, same stones: can you beat your friend's score?",
+    subCup: "Everyone gets the same well. Climb from Bronze to Legend.",
+    open: "Open in Kuyu", play: "Get Kuyu free (Google Play)", ios: "Get Kuyu free (App Store)",
+    hintRoom: "Room code · enter it in Kuyu under Arena → Duel",
+    hintDuel: "The duel code is copied; open the game and the invite pops up by itself.",
+    copied: "Copied ✓", qr: "Scan with your phone to open the invite there.",
+    chips: "<span>0 ads</span><span>Offline</span><span>Free</span>", home: "What is Kuyu? →", homeHref: "../"
+  };
+
+  document.title = (kind === "cup" ? T.cup : kind === "room" ? T.room : T.duel) + " · Kuyu";
+  $("h").textContent = kind === "cup" ? T.cup : kind === "room" ? T.room : T.duel;
+  $("sub").textContent = kind === "cup" ? T.subCup : kind === "room" ? T.subRoom : T.subDuel;
+  $("chips").innerHTML = T.chips;
+  $("home").textContent = T.home; $("home").href = T.homeHref;
+  $("play").textContent = T.play; $("ios").textContent = T.ios;
+
+  if (kind !== "cup") {
+    $("codeBox").hidden = false;
+    $("code").textContent = value;
+    $("codeHint").textContent = kind === "room" ? T.hintRoom : T.hintDuel;
+  }
+
+  // Kod panoya: oyunu sonradan kuran oyuncu menüde daveti görür (düello kodu panodan okunur).
+  function copyCode(){
+    if (kind === "cup" || !value) return;
+    try { if (navigator.clipboard) navigator.clipboard.writeText(value).then(function(){ $("codeHint").textContent = T.copied; }); } catch (e) {}
+  }
+  $("codeBox").addEventListener("click", copyCode);
+  $("play").addEventListener("click", copyCode);
+  $("ios").addEventListener("click", copyCode);
+
+  var path = kind + "/" + encodeURIComponent(value);
+  var scheme = "kuyu://" + path;
+  var intent = "intent://" + path + "#Intent;scheme=kuyu;package=" + PKG + ";S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end";
+  var open = $("open");
+  open.textContent = T.open;
+
+  if (isAndroid) {
+    // Kuruluysa oyun açılır; değilse Chrome kendiliğinden Google Play'e gider.
+    open.href = intent; open.hidden = false; $("ios").hidden = true;
+    open.addEventListener("click", copyCode);
+    $("qrBox").hidden = true; $("qrHint").hidden = true;
+    setTimeout(function(){ location.href = intent; }, 250);
+  } else if (isIos) {
+    // iOS: kurulu değilse Safari hata gösterir; bu yüzden otomatik deneme yok, iki net düğme var.
+    open.href = scheme; open.hidden = false; open.className = "btn line";
+    $("ios").className = "btn gold"; $("play").hidden = true;
+    open.parentNode.insertBefore($("ios"), open);
+    $("qrBox").hidden = true; $("qrHint").hidden = true;
+  } else {
+    $("qr").src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=" + encodeURIComponent(location.href);
+    $("qrHint").textContent = T.qr;
+  }
+})();
+</script>
 </body>
 </html>`;
 
@@ -516,7 +613,7 @@ fs.writeFileSync(path.join(dir, "sitemap.xml"), `<?xml version="1.0" encoding="U
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url><loc>${BASE}</loc><lastmod>${today}</lastmod><xhtml:link rel="alternate" hreflang="tr" href="${BASE}tr/"/><xhtml:link rel="alternate" hreflang="en" href="${BASE}"/></url>
 <url><loc>${BASE}tr/</loc><lastmod>${today}</lastmod><xhtml:link rel="alternate" hreflang="tr" href="${BASE}tr/"/><xhtml:link rel="alternate" hreflang="en" href="${BASE}"/></url>
-<url><loc>${GO}</loc><lastmod>${today}</lastmod></url>
+<url><loc>${BASE}play/</loc><lastmod>${today}</lastmod></url>
 <url><loc>${PRESS}</loc><lastmod>${today}</lastmod></url>
 </urlset>
 `);
