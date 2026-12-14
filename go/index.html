@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kuyu: Block Puzzle Duel — Free on iOS &amp; Android</title>
+<title>The Dark Well: Block Puzzle — Free on iOS &amp; Android</title>
 <meta name="description" content="Free offline falling-block strategy puzzle with 15 elemental stones, 160 fusions, and live 1v1 duels. Zero forced ads.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://flookiii25.github.io/kuyugame/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Kuyu">
-<meta property="og:title" content="⚔️ Kuyu: Block Puzzle Duel — play me">
+<meta property="og:site_name" content="The Dark Well">
+<meta property="og:title" content="⚔️ The Dark Well: Block Puzzle Duel — play me">
 <meta property="og:description" content="Same stones, same well — can you beat me? Free on iOS &amp; Android, zero forced ads, works offline.">
 <meta property="og:url" content="https://flookiii25.github.io/kuyugame/go/">
 <meta property="og:image" content="https://flookiii25.github.io/kuyugame/img/og.jpg">
@@ -44,19 +44,19 @@ a.home{color:#f5cb6c;text-decoration:none;font-size:14px;display:inline-block;ma
 </head>
 <body>
 <div class="card">
-  <img class="icon" src="../img/icon-512.png" alt="Kuyu icon">
-  <h1 id="h">KUYU</h1>
+  <img class="icon" src="../img/icon-512.png" alt="The Dark Well icon">
+  <h1 id="h">THE DARK WELL</h1>
   <p id="sub">Block Puzzle Duel · Zero Forced Ads · Offline</p>
   <div class="chips" id="chips"><span>0 ads</span><span>Offline</span><span>110 levels</span><span>1v1 duels</span></div>
   <div class="code" id="codeBox" hidden><b id="code"></b><small id="codeHint"></small></div>
   <div class="btns">
-    <a class="btn gold" id="open" href="#" hidden>Open in Kuyu</a>
+    <a class="btn gold" id="open" href="#" hidden>Open in The Dark Well</a>
     <a class="btn gold" id="play" href="https://play.google.com/store/apps/details?id=com.kuyugames.kuyu">Get it on Google Play (Android)</a>
     <a class="btn line" id="ios" href="https://apps.apple.com/app/id6844213174">Download on the App Store (iPhone)</a>
   </div>
   <div class="qr" id="qrBox"><img id="qr" alt="QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;margin=4&amp;data=https%3A%2F%2Fflookiii25.github.io%2Fkuyugame%2Fgo%2F"></div>
   <div class="small" id="qrHint">Scan with your phone camera — opens the right store automatically.</div>
-  <a class="home" id="home" href="../">Explore Kuyu &amp; Interactive Fusion Lab →</a>
+  <a class="home" id="home" href="../">Explore The Dark Well &amp; Interactive Fusion Lab →</a>
 </div>
 <script>
 (function(){
@@ -82,6 +82,7 @@ a.home{color:#f5cb6c;text-decoration:none;font-size:14px;display:inline-block;ma
       $("sub").textContent = "Blok Bulmaca Düello · Zorunlu reklam yok · İnternetsiz";
       $("chips").innerHTML = "<span>0 reklam</span><span>İnternetsiz</span><span>110 bölüm</span><span>1v1 düello</span>";
       $("home").textContent = "Kuyu'yu keşfet →"; $("home").href = "../tr/";
+      $("h").textContent = "KUYU";
     }
     return;
   }
@@ -101,14 +102,14 @@ a.home{color:#f5cb6c;text-decoration:none;font-size:14px;display:inline-block;ma
     subRoom: "Your friend is waiting in the room. Same stones, live 1v1.",
     subDuel: "Same well, same stones: can you beat your friend's score?",
     subCup: "Everyone gets the same well. Climb from Bronze to Legend.",
-    open: "Open in Kuyu", play: "Get Kuyu free (Google Play)", ios: "Get Kuyu free (App Store)",
-    hintRoom: "Room code · enter it in Kuyu under Arena → Duel",
+    open: "Open in The Dark Well", play: "Get The Dark Well free (Google Play)", ios: "Get The Dark Well free (App Store)",
+    hintRoom: "Room code · enter it in The Dark Well under Arena → Duel",
     hintDuel: "The duel code is copied; open the game and the invite pops up by itself.",
     copied: "Copied ✓", qr: "Scan with your phone to open the invite there.",
-    chips: "<span>0 ads</span><span>Offline</span><span>Free</span>", home: "What is Kuyu? →", homeHref: "../"
+    chips: "<span>0 ads</span><span>Offline</span><span>Free</span>", home: "What is The Dark Well? →", homeHref: "../"
   };
 
-  document.title = (kind === "cup" ? T.cup : kind === "room" ? T.room : T.duel) + " · Kuyu";
+  document.title = (kind === "cup" ? T.cup : kind === "room" ? T.room : T.duel) + (tr ? " · Kuyu" : " · The Dark Well");
   $("h").textContent = kind === "cup" ? T.cup : kind === "room" ? T.room : T.duel;
   $("sub").textContent = kind === "cup" ? T.subCup : kind === "room" ? T.subRoom : T.subDuel;
   $("chips").innerHTML = T.chips;

@@ -65,16 +65,16 @@ const LAB_FUSIONS = {
 const T = {
   en: {
     lang: "en", url: BASE, alt: BASE + "tr/", altLang: "tr", altName: "Türkçe",
-    title: "Kuyu: Block Puzzle Duel – No Ads, Offline Falling Blocks & 160 Fusions",
-    desc: "Kuyu is a free offline falling-block strategy puzzle with 15 elemental stones, 160 fusions, 110 solver-verified levels, and live 1v1 duels. Zero forced ads.",
+    title: "The Dark Well: Block Puzzle Duel – No Ads, Offline Falling Blocks & 160 Fusions",
+    desc: "The Dark Well is a free offline falling-block strategy puzzle with 15 elemental stones, 160 fusions, 110 solver-verified levels, and live 1v1 duels. Zero forced ads.",
     h1: "Falling Blocks. Zero Luck. 160 Fusions.",
     lead: "Build your own bag of 15 elemental stones, trigger chain reactions, and duel real rivals live. Every single level sequence is mathematically proven solvable — with zero forced ads and full offline play.",
     chips: ["No Forced Ads", "Plays Offline", "110 Proven Levels", "Live 1v1 Duels"],
     play: "Google Play", ios: "App Store", pressBtn: "Press & Creator Kit",
     labH: "Interactive Fusion Lab",
-    labLead: "Pick any 2 elemental stones below to preview real in-game reactions (36 shown here out of 160 total fusions in Kuyu):",
+    labLead: "Pick any 2 elemental stones below to preview real in-game reactions (36 shown here out of 160 total fusions in The Dark Well):",
     labRarity: { common: "COMMON", rare: "RARE", legendary: "★ LEGENDARY" },
-    featH: "Why players love Kuyu",
+    featH: "Why players love The Dark Well",
     feats: [
       ["No luck, ever", "Stones arrive in a new order on every try, and every order is proven solvable. When you lose, it was the move — never impossible RNG."],
       ["15 stones · 160 fusions", "Ember, Frost, Whirl, Magnet, Meteorite, Deluge and more. Stack two powers to trigger Black Holes, Supernovas, and Volcanoes."],
@@ -94,8 +94,8 @@ const T = {
     ],
     faqH: "FAQ",
     faq: [
-      ["Is Kuyu really free with no forced ads?", "Yes. Kuyu is free on Google Play and the App Store with zero forced ads, zero energy timers, and no account required. Optional in-app purchases only add cosmetics or speed up unlocks."],
-      ["Can I play Kuyu offline?", "Yes. All 110 levels, the 12 Keepers, and the Daily Well work completely offline. Live 1v1 online duels and global Cup leaderboards use an internet connection (local Wi-Fi duels work without internet too)."],
+      ["Is The Dark Well really free with no forced ads?", "Yes. The Dark Well is free on Google Play and the App Store with zero forced ads, zero energy timers, and no account required. Optional in-app purchases only add cosmetics or speed up unlocks."],
+      ["Can I play The Dark Well offline?", "Yes. All 110 levels, the 12 Keepers, and the Daily Well work completely offline. Live 1v1 online duels and global Cup leaderboards use an internet connection (local Wi-Fi duels work without internet too)."],
       ["How can every level be proven solvable?", "Before shipping, a deterministic solver verifies the level and its stone sequences from start to finish. Every run gives a fresh solvable puzzle."],
       ["Which languages are supported?", "English, Turkish, Portuguese (Brazil), Spanish, German, and Indonesian."],
     ],
@@ -151,8 +151,8 @@ function mainPage(t, rel) {
   const isTr = t.lang === "tr";
   const ld = [
     {
-      "@context": "https://schema.org", "@type": "MobileApplication", name: isTr ? "Kuyu: Blok Bulmaca Düello" : "Kuyu: Block Puzzle Duel",
-      alternateName: "Kuyu", operatingSystem: "Android, iOS", applicationCategory: "GameApplication", applicationSubCategory: "Puzzle",
+      "@context": "https://schema.org", "@type": "MobileApplication", name: isTr ? "Kuyu: Blok Bulmaca Düello" : "The Dark Well: Block Puzzle",
+      alternateName: isTr ? ["Kuyu", "The Dark Well"] : ["The Dark Well", "Kuyu"], operatingSystem: "Android, iOS", applicationCategory: "GameApplication", applicationSubCategory: "Puzzle",
       description: t.desc, url: t.url, image: BASE + "img/icon-512.png", inLanguage: t.lang,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       author: { "@type": "Organization", name: "Kuyu Games", url: BASE }, sameAs: SAME,
@@ -251,7 +251,7 @@ footer{color:var(--mute);font-size:14px;padding:36px 0;border-top:1px solid rgba
 <body>
 <div class="wrap">
 <header>
-  <a class="brand" href="${t.url}"><img src="${rel}img/icon-192.png" alt="Kuyu icon" width="44" height="44">KUYU</a>
+  <a class="brand" href="${t.url}"><img src="${rel}img/icon-192.png" alt="${isTr ? "Kuyu" : "The Dark Well"} icon" width="44" height="44">${isTr ? "KUYU" : "THE DARK WELL"}</a>
   <nav>
     <a href="${PRESS}">${esc(t.pressBtn)}</a>
     <a href="${t.alt}" hreflang="${t.altLang}">${t.altName}</a>
@@ -356,13 +356,13 @@ const goHtml = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kuyu: Block Puzzle Duel — Free on iOS &amp; Android</title>
+<title>The Dark Well: Block Puzzle — Free on iOS &amp; Android</title>
 <meta name="description" content="Free offline falling-block strategy puzzle with 15 elemental stones, 160 fusions, and live 1v1 duels. Zero forced ads.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${BASE}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Kuyu">
-<meta property="og:title" content="⚔️ Kuyu: Block Puzzle Duel — play me">
+<meta property="og:site_name" content="The Dark Well">
+<meta property="og:title" content="⚔️ The Dark Well: Block Puzzle Duel — play me">
 <meta property="og:description" content="Same stones, same well — can you beat me? Free on iOS &amp; Android, zero forced ads, works offline.">
 <meta property="og:url" content="${GO}">
 <meta property="og:image" content="${BASE}img/og.jpg">
@@ -397,19 +397,19 @@ a.home{color:#f5cb6c;text-decoration:none;font-size:14px;display:inline-block;ma
 </head>
 <body>
 <div class="card">
-  <img class="icon" src="../img/icon-512.png" alt="Kuyu icon">
-  <h1 id="h">KUYU</h1>
+  <img class="icon" src="../img/icon-512.png" alt="The Dark Well icon">
+  <h1 id="h">THE DARK WELL</h1>
   <p id="sub">Block Puzzle Duel · Zero Forced Ads · Offline</p>
   <div class="chips" id="chips"><span>0 ads</span><span>Offline</span><span>110 levels</span><span>1v1 duels</span></div>
   <div class="code" id="codeBox" hidden><b id="code"></b><small id="codeHint"></small></div>
   <div class="btns">
-    <a class="btn gold" id="open" href="#" hidden>Open in Kuyu</a>
+    <a class="btn gold" id="open" href="#" hidden>Open in The Dark Well</a>
     <a class="btn gold" id="play" href="${PLAY}">Get it on Google Play (Android)</a>
     <a class="btn line" id="ios" href="${IOS}">Download on the App Store (iPhone)</a>
   </div>
   <div class="qr" id="qrBox"><img id="qr" alt="QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;margin=4&amp;data=${encodeURIComponent(GO)}"></div>
   <div class="small" id="qrHint">Scan with your phone camera — opens the right store automatically.</div>
-  <a class="home" id="home" href="../">Explore Kuyu &amp; Interactive Fusion Lab →</a>
+  <a class="home" id="home" href="../">Explore The Dark Well &amp; Interactive Fusion Lab →</a>
 </div>
 <script>
 (function(){
@@ -435,6 +435,7 @@ a.home{color:#f5cb6c;text-decoration:none;font-size:14px;display:inline-block;ma
       $("sub").textContent = "Blok Bulmaca Düello · Zorunlu reklam yok · İnternetsiz";
       $("chips").innerHTML = "<span>0 reklam</span><span>İnternetsiz</span><span>110 bölüm</span><span>1v1 düello</span>";
       $("home").textContent = "Kuyu'yu keşfet →"; $("home").href = "../tr/";
+      $("h").textContent = "KUYU";
     }
     return;
   }
@@ -454,14 +455,14 @@ a.home{color:#f5cb6c;text-decoration:none;font-size:14px;display:inline-block;ma
     subRoom: "Your friend is waiting in the room. Same stones, live 1v1.",
     subDuel: "Same well, same stones: can you beat your friend's score?",
     subCup: "Everyone gets the same well. Climb from Bronze to Legend.",
-    open: "Open in Kuyu", play: "Get Kuyu free (Google Play)", ios: "Get Kuyu free (App Store)",
-    hintRoom: "Room code · enter it in Kuyu under Arena → Duel",
+    open: "Open in The Dark Well", play: "Get The Dark Well free (Google Play)", ios: "Get The Dark Well free (App Store)",
+    hintRoom: "Room code · enter it in The Dark Well under Arena → Duel",
     hintDuel: "The duel code is copied; open the game and the invite pops up by itself.",
     copied: "Copied ✓", qr: "Scan with your phone to open the invite there.",
-    chips: "<span>0 ads</span><span>Offline</span><span>Free</span>", home: "What is Kuyu? →", homeHref: "../"
+    chips: "<span>0 ads</span><span>Offline</span><span>Free</span>", home: "What is The Dark Well? →", homeHref: "../"
   };
 
-  document.title = (kind === "cup" ? T.cup : kind === "room" ? T.room : T.duel) + " · Kuyu";
+  document.title = (kind === "cup" ? T.cup : kind === "room" ? T.room : T.duel) + (tr ? " · Kuyu" : " · The Dark Well");
   $("h").textContent = kind === "cup" ? T.cup : kind === "room" ? T.room : T.duel;
   $("sub").textContent = kind === "cup" ? T.subCup : kind === "room" ? T.subRoom : T.subDuel;
   $("chips").innerHTML = T.chips;
@@ -516,9 +517,9 @@ const pressHtml = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kuyu — Press &amp; Creator Kit</title>
-<meta name="description" content="Official press kit, high-res key art, app icon, screenshots, and creator pitch for Kuyu: Block Puzzle Duel (iOS &amp; Android).">
-<meta property="og:title" content="Kuyu: Block Puzzle Duel — Press &amp; Creator Kit">
+<title>The Dark Well — Press &amp; Creator Kit</title>
+<meta name="description" content="Official press kit, high-res key art, app icon, screenshots, and creator pitch for The Dark Well: Block Puzzle Duel (iOS &amp; Android).">
+<meta property="og:title" content="The Dark Well: Block Puzzle Duel — Press &amp; Creator Kit">
 <meta property="og:image" content="${BASE}img/og.jpg">
 <link rel="icon" href="../img/icon-192.png">
 <style>
@@ -547,17 +548,17 @@ h2{font-size:24px;margin:34px 0 14px;color:var(--gold)}
 <body>
 <div class="wrap">
 <header>
-  <a class="brand" href="../"><img src="../img/icon-192.png" alt="Kuyu">KUYU</a>
+  <a class="brand" href="../"><img src="../img/icon-192.png" alt="The Dark Well">THE DARK WELL</a>
   <div><a href="../">EN Site</a> · <a href="../tr/">TR Site</a> · <a href="../go/">Download (/go)</a></div>
 </header>
 
 <h1>Press &amp; Creator Kit</h1>
-<p style="color:var(--mute);font-size:18px;margin-top:0">Everything journalists, mobile game reviewers (MiniReview, Pocket Gamer, TouchArcade), and YouTube/TikTok creators need to cover <b>Kuyu: Block Puzzle Duel</b>.</p>
+<p style="color:var(--mute);font-size:18px;margin-top:0">Everything journalists, mobile game reviewers (MiniReview, Pocket Gamer, TouchArcade), and YouTube/TikTok creators need to cover <b>The Dark Well: Block Puzzle Duel</b>.</p>
 
 <div class="card">
   <h2 style="margin-top:0">Fast Facts</h2>
   <div class="facts">
-    <div><b>Title:</b> <span>Kuyu: Block Puzzle Duel (TR: Kuyu: Blok Bulmaca Düello)</span></div>
+    <div><b>Title:</b> <span>The Dark Well: Block Puzzle (Turkish: Kuyu: Blok Bulmaca Düello)</span></div>
     <div><b>Developer:</b> <span>Hüseyin Kara (Solo Indie Developer, Kuyu Games)</span></div>
     <div><b>Platforms:</b> <span>iOS (App Store) &amp; Android (Google Play)</span></div>
     <div><b>Price &amp; Monetization:</b> <span>Free · ZERO forced ads · ZERO energy timers · Optional IAP</span></div>
@@ -575,7 +576,7 @@ h2{font-size:24px;margin:34px 0 14px;color:var(--gold)}
 
 <div class="card">
   <h2 style="margin-top:0">Pitch (English)</h2>
-  <p><b>Kuyu</b> is a solo-developed falling-block strategy puzzle built to eliminate the two biggest frustrations in mobile block games: forced ads and unfair RNG. Every stone order across all 110 handcrafted levels is verified solvable by a deterministic solver, so every win and loss is 100% skill. Before each level, players build their own bag from 15 special elemental stones (Ember, Frost, Whirl, Magnet, Anchor, Mirror, Meteorite, Deluge...) that combine into <b>160 explosive elemental fusions</b>. Includes 12 Well Keepers, a Weekly Cup (same 100-stone well every Monday), Daily Well, and Live 1v1 Duels (online Quick Match, friend room codes, and local Wi-Fi).</p>
+  <p><b>The Dark Well</b> is a solo-developed falling-block strategy puzzle built to eliminate the two biggest frustrations in mobile block games: forced ads and unfair RNG. Every stone order across all 110 handcrafted levels is verified solvable by a deterministic solver, so every win and loss is 100% skill. Before each level, players build their own bag from 15 special elemental stones (Ember, Frost, Whirl, Magnet, Anchor, Mirror, Meteorite, Deluge...) that combine into <b>160 explosive elemental fusions</b>. Includes 12 Well Keepers, a Weekly Cup (same 100-stone well every Monday), Daily Well, and Live 1v1 Duels (online Quick Match, friend room codes, and local Wi-Fi).</p>
   <h2>Kısa Tanıtım (Türkçe)</h2>
   <p><b>Kuyu</b>, mobil blok oyunlarındaki zorla reklam ve şansa yenilme sorununu ortadan kaldırmak için tek geliştirici tarafından yapılan stratejik bir düşen blok bulmacasıdır. 110 bölümdeki her taş sırası matematiksel çözücüyle kanıtlıdır. Oyuncu bölümden önce 15 özel taştan kendi torbasını kurar; taşlar üst üste binince <b>160 element kaynaşması</b> (Kara Delik, Süpernova, Volkan...) doğar. 12 Kuyu Bekçisi, Haftalık Kupa, Günün Kuyusu ve canlı 1v1 düello içerir — sıfır zorla reklam, tamamen çevrimdışı oynanabilir.</p>
 </div>
@@ -592,7 +593,7 @@ h2{font-size:24px;margin:34px 0 14px;color:var(--gold)}
 
 <div class="card" style="margin-top:24px">
   <h2 style="margin-top:0">Creator Note &amp; Video Permission</h2>
-  <p style="margin:0;color:var(--mute)">YouTubers, TikTokers, streamers, and journalists have full permission to record, stream, review, and monetize Kuyu gameplay and use all assets on this page. Need clean 1080p raw gameplay B-roll or a quick dev quote? Reach out via <a href="https://www.youtube.com/@kuyugame" rel="noopener">YouTube @kuyugame</a> or <a href="https://x.com/TrueIQapp" rel="noopener">X @TrueIQapp</a>.</p>
+  <p style="margin:0;color:var(--mute)">YouTubers, TikTokers, streamers, and journalists have full permission to record, stream, review, and monetize The Dark Well gameplay and use all assets on this page. Need clean 1080p raw gameplay B-roll or a quick dev quote? Reach out via <a href="https://www.youtube.com/@kuyugame" rel="noopener">YouTube @kuyugame</a> or <a href="https://x.com/TrueIQapp" rel="noopener">X @TrueIQapp</a>.</p>
 </div>
 </div>
 </body>

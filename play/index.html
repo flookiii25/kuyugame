@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Play Kuyu in your browser — 60-second block puzzle demo</title>
-<meta name="description" content="Try Kuyu instantly, no install: drop elemental stones (Ember, Frost, Weight, Magnet), trigger a fusion and clear 3 rows. Full game free on iOS & Android, zero forced ads.">
+<title>Play The Dark Well in your browser — 60-second block puzzle demo</title>
+<meta name="description" content="Try The Dark Well instantly, no install: drop elemental stones (Ember, Frost, Weight, Magnet), trigger a fusion and clear 3 rows. Full game free on iOS & Android, zero forced ads.">
 <link rel="canonical" href="https://flookiii25.github.io/kuyugame/play/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Play Kuyu in your browser — 60 seconds, no install">
+<meta property="og:title" content="Play The Dark Well in your browser — 60 seconds, no install">
 <meta property="og:description" content="Elemental block puzzle: Ember melts, Weight crushes, Magnet pulls. Clear 3 rows. Zero ads.">
 <meta property="og:url" content="https://flookiii25.github.io/kuyugame/play/">
 <meta property="og:image" content="https://flookiii25.github.io/kuyugame/img/og.jpg">
@@ -56,7 +56,7 @@ canvas{display:block;touch-action:none}
 <body>
 <header>
   <img src="../img/icon-192.png" alt="">
-  <b>KUYU</b><span class="sp"></span>
+  <b id="brand">THE DARK WELL</b><span class="sp"></span>
   <a id="get" href="../go/">Get the full game</a>
 </header>
 <div id="hud">
@@ -118,7 +118,7 @@ var L = TR ? {
   again:"Tekrar oyna", play:"Google Play'den ücretsiz indir", ios:"App Store'dan ücretsiz indir", store:"Ücretsiz indir (iOS & Android)",
   F:{steam:"Buhar Bulutu",meteor:"Meteor",iron:"Erimiş Demir",pole:"Buz Kutbu",shard:"Buz Kırığı Seli"}
 } : {
-  title:"Play Kuyu in your browser — 60-second demo", get:"Get the full game", rows:"Rows", score:"Score", bag:"Bag",
+  title:"Play The Dark Well in your browser — 60-second demo", get:"Get the full game", rows:"Rows", score:"Score", bag:"Bag",
   iTitle:"Clear 3 rows", iText:"Every stone has a character. Use them to fix the buried gaps.",
   start:"Play — 60 seconds", kbd:"Keyboard: ← → move · ↑ rotate · ↓ soft drop · Space drop",
   names:{Stone:"Stone",Ember:"Ember",Frost:"Frost",Weight:"Weight",Magnet:"Magnet"},
@@ -133,6 +133,7 @@ var L = TR ? {
 };
 document.documentElement.lang = TR ? "tr" : "en";
 document.title = L.title;
+if (TR) document.getElementById("brand").textContent = "KUYU";
 function $(id){ return document.getElementById(id); }
 $("get").textContent = L.get; $("lGoal").textContent = L.rows; $("lScore").textContent = L.score; $("lBag").textContent = L.bag;
 $("iTitle").textContent = L.iTitle; $("iText").textContent = L.iText; $("start").textContent = L.start; $("kbd").textContent = L.kbd;
