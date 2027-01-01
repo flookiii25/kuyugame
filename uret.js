@@ -9,7 +9,7 @@ const PRESS = BASE + "press/";
 const PLAY = "https://play.google.com/store/apps/details?id=com.kuyugames.kuyu";
 const IOS = "https://apps.apple.com/app/id6844213174";
 const PRIVACY = "https://flookiii25.github.io/kuyu-gizlilik/";
-const SAME = ["https://x.com/TrueIQapp", "https://www.youtube.com/@kuyugame", "https://www.tiktok.com/@kuyugames", PLAY, IOS];
+const SAME = ["https://x.com/quietmind_games", "https://www.youtube.com/@kuyugame", "https://www.tiktok.com/@kuyugames", PLAY, IOS];
 
 // Gerçek oyun kaynaşmaları (Assets/_Kuyu/Core/Fusions.Table.cs'den birebir): 8 ikonik taş x 8 = 36 kaynaşma!
 const LAB_STONES = [
@@ -185,7 +185,7 @@ function mainPage(t, rel) {
 <meta property="og:url" content="${t.url}">
 <meta property="og:image" content="${BASE}img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@TrueIQapp">
+<meta name="twitter:site" content="@quietmind_games">
 <meta name="twitter:image" content="${BASE}img/og.jpg">
 <meta name="theme-color" content="#0d1026">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -311,7 +311,7 @@ ${t.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></
 </main>
 <footer>
   <span>© 2026 ${t.rights}</span>
-  <span><a href="${PRESS}">${esc(t.pressBtn)}</a> · <a href="${PRIVACY}">${esc(t.foot)}</a> · <a href="https://www.youtube.com/@kuyugame" rel="noopener">YouTube</a> · <a href="https://www.tiktok.com/@kuyugames" rel="noopener">TikTok</a> · <a href="https://x.com/TrueIQapp" rel="noopener">X</a></span>
+  <span><a href="${PRESS}">${esc(t.pressBtn)}</a> · <a href="${PRIVACY}">${esc(t.foot)}</a> · <a href="https://www.youtube.com/@kuyugame" rel="noopener">YouTube</a> · <a href="https://www.tiktok.com/@kuyugames" rel="noopener">TikTok</a> · <a href="https://x.com/quietmind_games" rel="noopener">X</a></span>
 </footer>
 </div>
 <script>
@@ -593,7 +593,7 @@ h2{font-size:24px;margin:34px 0 14px;color:var(--gold)}
 
 <div class="card" style="margin-top:24px">
   <h2 style="margin-top:0">Creator Note &amp; Video Permission</h2>
-  <p style="margin:0;color:var(--mute)">YouTubers, TikTokers, streamers, and journalists have full permission to record, stream, review, and monetize The Dark Well gameplay and use all assets on this page. Need clean 1080p raw gameplay B-roll or a quick dev quote? Reach out via <a href="https://www.youtube.com/@kuyugame" rel="noopener">YouTube @kuyugame</a> or <a href="https://x.com/TrueIQapp" rel="noopener">X @TrueIQapp</a>.</p>
+  <p style="margin:0;color:var(--mute)">YouTubers, TikTokers, streamers, and journalists have full permission to record, stream, review, and monetize The Dark Well gameplay and use all assets on this page. Need clean 1080p raw gameplay B-roll or a quick dev quote? Reach out via <a href="https://www.youtube.com/@kuyugame" rel="noopener">YouTube @kuyugame</a> or <a href="https://x.com/quietmind_games" rel="noopener">X @quietmind_games</a>.</p>
 </div>
 </div>
 </body>
